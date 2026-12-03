@@ -17,34 +17,34 @@
 
 ## Table of contents
 
-- [[#0. Reference topology (used everywhere)]]
-- [[#1. The big picture - network layers]]
-- [[#2. Linux networking building blocks]]
-- [[#3. Overlay vs underlay]]
-- [[#4. CNI and OVN-Kubernetes architecture]]
-- [[#5. The three CIDRs - machine, pod, service]]
-- [[#6. Services - ClusterIP, NodePort, LoadBalancer and friends]]
-- [[#7. DNS]]
-- [[#8. Ingress - Routes and the OpenShift Router]]
-- [[#9. How a router works (three different "routers")]]
-- [[#10. Load balancing - API VIP, WEB VIP, MetalLB]]
-- [[#11. Egress - EgressIP, EgressFirewall, EgressService, SNAT]]
-- [[#12. NetworkPolicy, AdminNetworkPolicy, MultiNetworkPolicy]]
-- [[#13. Multus and NetworkAttachmentDefinition (NAD)]]
-- [[#14. NMState, NNCP, NNS, NNCE]]
-- [[#15. VLANs]]
-- [[#16. User Defined Networks (UDN / CUDN)]]
-- [[#17. OpenShift Virtualization networking (VMs)]]
-- [[#18. SR-IOV, DPDK, host-device]]
-- [[#19. hostNetwork, hostPort and node-level ports]]
-- [[#20. MTU and jumbo frames]]
-- [[#21. IPv6 and dual-stack]]
-- [[#22. DMZ vs MZ separation]]
-- [[#23. Observability and troubleshooting]]
-- [[#24. Day-0 / Day-1 / Day-2 networking]]
-- [[#25. Concept map - Traditional VM platform ↔ OpenShift]]
-- [[#26. Did you miss these? Extra concepts checklist]]
-- [[#27. Glossary and oc cheat sheet]]
+- [0. Reference topology (used everywhere)](#0-reference-topology-used-everywhere) · [[#0. Reference topology (used everywhere)|Obsidian]]
+- [1. The big picture - network layers](#1-the-big-picture---network-layers) · [[#1. The big picture - network layers|Obsidian]]
+- [2. Linux networking building blocks](#2-linux-networking-building-blocks) · [[#2. Linux networking building blocks|Obsidian]]
+- [3. Overlay vs underlay](#3-overlay-vs-underlay) · [[#3. Overlay vs underlay|Obsidian]]
+- [4. CNI and OVN-Kubernetes architecture](#4-cni-and-ovn-kubernetes-architecture) · [[#4. CNI and OVN-Kubernetes architecture|Obsidian]]
+- [5. The three CIDRs - machine, pod, service](#5-the-three-cidrs---machine-pod-service) · [[#5. The three CIDRs - machine, pod, service|Obsidian]]
+- [6. Services - ClusterIP, NodePort, LoadBalancer and friends](#6-services---clusterip-nodeport-loadbalancer-and-friends) · [[#6. Services - ClusterIP, NodePort, LoadBalancer and friends|Obsidian]]
+- [7. DNS](#7-dns) · [[#7. DNS|Obsidian]]
+- [8. Ingress - Routes and the OpenShift Router](#8-ingress---routes-and-the-openshift-router) · [[#8. Ingress - Routes and the OpenShift Router|Obsidian]]
+- [9. How a router works (three different "routers")](#9-how-a-router-works-three-different-routers) · [[#9. How a router works (three different "routers")|Obsidian]]
+- [10. Load balancing - API VIP, WEB VIP, MetalLB](#10-load-balancing---api-vip-web-vip-metallb) · [[#10. Load balancing - API VIP, WEB VIP, MetalLB|Obsidian]]
+- [11. Egress - EgressIP, EgressFirewall, EgressService, SNAT](#11-egress---egressip-egressfirewall-egressservice-snat) · [[#11. Egress - EgressIP, EgressFirewall, EgressService, SNAT|Obsidian]]
+- [12. NetworkPolicy, AdminNetworkPolicy, MultiNetworkPolicy](#12-networkpolicy-adminnetworkpolicy-multinetworkpolicy) · [[#12. NetworkPolicy, AdminNetworkPolicy, MultiNetworkPolicy|Obsidian]]
+- [13. Multus and NetworkAttachmentDefinition (NAD)](#13-multus-and-networkattachmentdefinition-nad) · [[#13. Multus and NetworkAttachmentDefinition (NAD)|Obsidian]]
+- [14. NMState, NNCP, NNS, NNCE](#14-nmstate-nncp-nns-nnce) · [[#14. NMState, NNCP, NNS, NNCE|Obsidian]]
+- [15. VLANs](#15-vlans) · [[#15. VLANs|Obsidian]]
+- [16. User Defined Networks (UDN / CUDN)](#16-user-defined-networks-udn--cudn) · [[#16. User Defined Networks (UDN / CUDN)|Obsidian]]
+- [17. OpenShift Virtualization networking (VMs)](#17-openshift-virtualization-networking-vms) · [[#17. OpenShift Virtualization networking (VMs)|Obsidian]]
+- [18. SR-IOV, DPDK, host-device](#18-sr-iov-dpdk-host-device) · [[#18. SR-IOV, DPDK, host-device|Obsidian]]
+- [19. hostNetwork, hostPort and node-level ports](#19-hostnetwork-hostport-and-node-level-ports) · [[#19. hostNetwork, hostPort and node-level ports|Obsidian]]
+- [20. MTU and jumbo frames](#20-mtu-and-jumbo-frames) · [[#20. MTU and jumbo frames|Obsidian]]
+- [21. IPv6 and dual-stack](#21-ipv6-and-dual-stack) · [[#21. IPv6 and dual-stack|Obsidian]]
+- [22. DMZ vs MZ separation](#22-dmz-vs-mz-separation) · [[#22. DMZ vs MZ separation|Obsidian]]
+- [23. Observability and troubleshooting](#23-observability-and-troubleshooting) · [[#23. Observability and troubleshooting|Obsidian]]
+- [24. Day-0 / Day-1 / Day-2 networking](#24-day-0--day-1--day-2-networking) · [[#24. Day-0 / Day-1 / Day-2 networking|Obsidian]]
+- [25. Concept map - Traditional VM platform ↔ OpenShift](#25-concept-map---traditional-vm-platform--openshift) · [[#25. Concept map - Traditional VM platform ↔ OpenShift|Obsidian]]
+- [26. Did you miss these? Extra concepts checklist](#26-did-you-miss-these-extra-concepts-checklist) · [[#26. Did you miss these? Extra concepts checklist|Obsidian]]
+- [27. Glossary and oc cheat sheet](#27-glossary-and-oc-cheat-sheet) · [[#27. Glossary and oc cheat sheet|Obsidian]]
 
 ---
 
@@ -265,6 +265,7 @@ flowchart TB
 🏗️ **5-node cluster:** control-plane pieces land on node1-3 only; workers just run `ovnkube-node`. Compact-3 means cluster-level networking pods compete with etcd/apiserver for CPU: size nodes accordingly.
 
 🧪 **Useful:**
+
 ```bash
 oc get network.operator cluster -o yaml          # networking config intent
 oc -n openshift-ovn-kubernetes get pods -o wide   # one ovnkube-node per node
@@ -328,6 +329,7 @@ flowchart LR
 🏗️ **5-node cluster:** `externalTrafficPolicy: Local` on a NodePort/LB service only answers on nodes that host a pod, which preserves client source IP; use it for DMZ apps when the source IP matters (and make sure MetalLB/VIP only announces from those nodes).
 
 🧪
+
 ```yaml
 apiVersion: v1
 kind: Service
@@ -406,6 +408,7 @@ flowchart LR
 🏗️ **5-node cluster:** by default routers run on **workers**; in a compact cluster they land on the schedulable masters (they *are* the workers). Pin them to the **infra role** nodes (node1-3) for the internal shard and to **worker1-2** for a DMZ shard.
 
 🧪
+
 ```yaml
 apiVersion: route.openshift.io/v1
 kind: Route
@@ -448,6 +451,7 @@ oc get ingresscontroller -n openshift-ingress-operator
 - Each shard needs its **own domain** with DNS pointing at that shard's address.  [ [link](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/ingress_and_load_balancing/configuring-ingress-cluster-traffic#nw-ingress-sharding_configuring-ingress-cluster-traffic-ingress-controller) ]
 
 🧪
+
 ```yaml
 # DMZ shard: host-network ports that do not clash with the default router
 apiVersion: operator.openshift.io/v1
@@ -586,6 +590,7 @@ flowchart TB
 - For a DMZ **second VIP**, use MetalLB with an `IPAddressPool` from the DMZ VLAN, announced only from worker1-2 using node selectors in the `L2Advertisement`. This requires worker1-2 to have an interface in the DMZ VLAN (see sections 14-15).
 
 🧪
+
 ```yaml
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
@@ -645,6 +650,7 @@ flowchart LR
 🏗️ **5-node cluster:** label **worker1-2** `k8s.ovn.org/egress-assignable=""` so DMZ egress IP lives only on DMZ nodes. Without labels, none is assigned.
 
 🧪
+
 ```yaml
 apiVersion: k8s.ovn.org/v1
 kind: EgressIP
@@ -707,6 +713,7 @@ flowchart LR
 - **Traditional:** iptables/firewalld per VM; or hardware firewall between VLANs. NetworkPolicy replaces "firewall rule per server" with "rule per label".
 
 🏗️ **5-node cluster pattern (zero-trust namespaces):**
+
 ```yaml
 # 1. default deny in every app namespace
 apiVersion: networking.k8s.io/v1
@@ -797,6 +804,7 @@ flowchart TB
 🏗️ **5-node cluster:** a bridge NAD is only useful on nodes where the underlying host bridge exists (created by NNCP on **all nodes**, or on **worker1-2** only for DMZ). Pods using it will only schedule onto nodes that have the resource (SR-IOV) or fail to start if the bridge is missing (bridge CNI), so combine with node selectors.
 
 🧪
+
 ```yaml
 apiVersion: k8s.cni.cncf.io/v1
 kind: NetworkAttachmentDefinition
@@ -862,6 +870,7 @@ flowchart LR
 - Custom label `zone=dmz` on worker1-2 for DMZ-only VLAN interfaces.
 
 🧪
+
 ```yaml
 apiVersion: nmstate.io/v1
 kind: NodeNetworkConfigurationPolicy
@@ -975,6 +984,7 @@ flowchart TB
 🏗️ **5-node cluster:** Layer2/3 UDN scales over all 5 nodes via Geneve. Localnet UDN requires an OVS **bridge-mapping** on the nodes that will host those pods/VMs (see next block).
 
 🧪
+
 ```yaml
 # Step 1: NNCP maps a physical bridge name → OVN (on DMZ nodes only)
 apiVersion: nmstate.io/v1
@@ -1045,6 +1055,7 @@ flowchart LR
 ```
 
 🔁 **If you know...**
+
 | You do this today | In OpenShift Virtualization |
 |---|---|
 | VM NIC on bridge `br60` (VLAN 60) | VM `eth1` → NAD/CUDN localnet VLAN 60 |
@@ -1058,6 +1069,7 @@ flowchart LR
 🏗️ **5-node cluster:** for VMs that must live-migrate between **worker1-2** (DMZ pair) the VLAN must exist on both; also the compact nodes can run VMs too, but remember they host etcd: usually keep VMs off them with taints/`nodeSelector` unless the cluster is tiny.
 
 🧪
+
 ```yaml
 # VM interface section (secondary NIC on a NAD)
 spec:
@@ -1277,6 +1289,7 @@ spec:
 🧒 **Layman:** If a letter doesn't arrive, check each stop: sender's desk, mailroom, truck, receiving mailroom, recipient's desk.
 
 **Tools:**
+
 | Tool | Use |
 |---|---|
 | **Network Observability Operator** (Loki + eBPF flows) | Flow graphs, who talks to whom, drops, DNS latency, policy hit info |
@@ -1290,6 +1303,7 @@ spec:
 | `oc get endpointslice`, `oc describe svc` | Service-to-pod mapping |
 
 **Walk-the-path checklist**
+
 ```mermaid
 flowchart TB
   A["Pod can't reach X?"] --> B{"DNS resolves?"}
@@ -1325,6 +1339,7 @@ flowchart TB
 | **Day-2 (operate)** | NADs/UDNs, policies, EgressIP, SR-IOV, Network Observability, certificate rotation, MTU migration (disruptive), IPsec | Change via operators/CRs, not by hand-editing nodes |
 
 🧪 *Agent-based install example (per-node NMState inside `agent-config.yaml`):*
+
 ```yaml
 hosts:
   - hostname: node1
